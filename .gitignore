@@ -1,0 +1,35 @@
+# Build artifacts
+*.o
+*.so
+*.a
+*.la
+
+# Executables
+examples/basic_example
+examples/cache_example
+tests/test_basic
+tests/test_edge_cases
+tests/test_compile
+
+# Debian build files
+debian/.debhelper/
+debian/files/
+debian/libunconst-dev/
+debian/po/
+*.debhelper.log
+*.substvars
+*.deb
+*.dsc
+*.changes
+*.buildinfo
+*.build
+
+# Backup files
+*~
+*.bak
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db

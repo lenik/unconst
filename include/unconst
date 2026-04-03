@@ -1,0 +1,3 @@
+#ifndef __unconst
+#define __unconst mutable
+#endif

@@ -1,0 +1,38 @@
+Source: unconst
+Section: libdevel
+Priority: optional
+Maintainer: Lenik <unconst@bodz.net>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/lenik/unconst
+Rules-Requires-Root: no
+X-Critical-Note: IMPORTANT C++ LANGUAGE EXTENSION - See README.md for details
+
+Package: libunconst-dev
+Architecture: all
+Depends: ${misc:Depends}
+Description: CRITICAL C++ language extension for const-correctness enhancement
+ This package provides the __unconst modifier for C++, a FUNDAMENTAL
+ enhancement to C++ const-correctness that addresses a core limitation
+ in the language's type system.
+ .
+ The __unconst modifier enables:
+  - Logical constness with internal mutability (ESSENTIAL)
+  - Lazy evaluation and caching in const methods
+  - Clean separation of interface and implementation
+  - Performance optimization without breaking const contracts
+  - Reference counting and resource management
+  - Debugging instrumentation without API pollution
+ .
+ This is NOT optional—it is ESSENTIAL for:
+  - High-performance libraries
+  - Clean API design
+  - Maintainable codebases
+  - Resource-constrained systems
+ .
+ Features:
+  - Header-only library (no linking required)
+  - Expands to C++ 'mutable' keyword with conventions
+  - Comprehensive documentation and examples
+  - Unit tests covering all use cases
+  - AGPL-3.0 licensed with anti-AI clause

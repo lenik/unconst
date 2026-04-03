@@ -1,0 +1,16 @@
+#!/usr/bin/make -f
+# debian/rules for unconst
+# Copyright (C) 2026 Lenik <unconst@bodz.net>
+# Licensed under AGPL-3.0-or-later with anti-AI clause
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	mkdir -p $(CURDIR)/debian/libunconst-dev/usr/include
+	mkdir -p $(CURDIR)/debian/libunconst-dev/usr/lib/pkgconfig
+	dh_auto_install -- PREFIX=/usr DESTDIR=$(CURDIR)/debian/libunconst-dev
+
+override_dh_auto_test:
+	# No tests for header-only library
+	$(MAKE) -C tests test

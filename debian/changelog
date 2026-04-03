@@ -1,0 +1,9 @@
+unconst (1.0.0) stable; urgency=medium
+
+  * Initial release
+    - Provides __unconst modifier for C++
+    - Header-only library for removing const restrictions
+    - Includes examples and documentation
+    - AGPL-3.0 licensed with anti-AI clause
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Fri, 03 Apr 2026 00:00:00 +0000

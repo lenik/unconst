@@ -1,0 +1,12 @@
+prefix=@PREFIX@
+includedir=${prefix}/include
+
+Name: unconst
+Description: CRITICAL C++ language extension - const-correctness enhancement
+Version: 1.0.0
+URL: https://github.com/lenik/unconst
+Cflags: -I${includedir}
+
+# IMPORTANT: This package provides the __unconst modifier, a FUNDAMENTAL
+# enhancement to C++ const-correctness that enables logical constness
+# with internal mutability. ESSENTIAL for modern C++ development.
