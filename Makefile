@@ -20,6 +20,19 @@
 
 PREFIX ?= /usr
 DESTDIR ?=
+# Same idea as bak~/meson.build: git describe, strip leading v, prefix 0.0.0- if no dot.
+# Else upstream version from debian/changelog (dpkg-parsechangelog); else 0.0.0.
+# Override anytime: make install VERSION=1.2.3
+VERSION ?= $(shell v=$$(git describe --tags --always --dirty 2>/dev/null || true); \
+	v=$${v#v}; \
+	if [ -n "$$v" ]; then \
+		if [ "$${v%.*}" = "$$v" ]; then v="0.0.0-$$v"; fi; \
+		printf '%s' "$$v"; \
+	elif command -v dpkg-parsechangelog >/dev/null 2>&1 && [ -f debian/changelog ]; then \
+		dpkg-parsechangelog -l debian/changelog -SVersion 2>/dev/null | sed 's/-[^-]*$$//'; \
+	else \
+		printf '%s' '0.0.0'; \
+	fi)
 INCLUDEDIR = $(PREFIX)/include
 PKGCONFIGDIR = $(PREFIX)/share/pkgconfig
 
@@ -58,6 +71,7 @@ all:
 	@echo "Variables:"
 	@echo "  PREFIX=$(PREFIX)"
 	@echo "  DESTDIR=$(DESTDIR)"
+	@echo "  VERSION=$(VERSION)"
 	@echo "  INCLUDEDIR=$(INCLUDEDIR)"
 	@echo "  PKGCONFIGDIR=$(PKGCONFIGDIR)"
 	@echo "============================================================================"
@@ -69,7 +83,7 @@ install: $(HEADERS)
 	done
 	@echo "Installing pkg-config file to $(DESTDIR)$(PKGCONFIGDIR)..."
 	@mkdir -p "$(DESTDIR)$(PKGCONFIGDIR)"
-	@sed -e 's|@PREFIX@|$(PREFIX)|g' $(PKGCONFIG_FILE).in > "$(DESTDIR)$(PKGCONFIGDIR)/unconst.pc"
+	@sed -e 's|@PREFIX@|$(PREFIX)|g' -e 's|@VERSION@|$(VERSION)|g' $(PKGCONFIG_FILE).in > "$(DESTDIR)$(PKGCONFIGDIR)/unconst.pc"
 	@echo "Installation complete."
 
 uninstall:

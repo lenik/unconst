@@ -1,3 +1,12 @@
+unconst (1.0.2) stable; urgency=medium
+
+  * Generate pkg-config Version from @VERSION@ (no longer hard-coded in template).
+  * Makefile: derive VERSION from git describe (aligned with former Meson logic),
+    else dpkg-parsechangelog on debian/changelog, else 0.0.0; still overridable.
+  * debian/rules: pass changelog upstream version to make install for .pc metadata.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sat, 09 May 2026 18:00:00 +0000
+
 unconst (1.0.1) stable; urgency=medium
 
   * Install unconst.pc under /usr/share/pkgconfig (architecture-independent).

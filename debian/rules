@@ -9,7 +9,8 @@
 override_dh_auto_install:
 	mkdir -p $(CURDIR)/debian/libunconst-dev/usr/include
 	mkdir -p $(CURDIR)/debian/libunconst-dev/usr/share/pkgconfig
-	dh_auto_install -- PREFIX=/usr DESTDIR=$(CURDIR)/debian/libunconst-dev
+	dh_auto_install -- PREFIX=/usr DESTDIR=$(CURDIR)/debian/libunconst-dev \
+		VERSION=$$(dpkg-parsechangelog -SVersion | sed 's/-[^-]*$$//')
 
 override_dh_auto_test:
 	# No tests for header-only library
