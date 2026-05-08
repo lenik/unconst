@@ -21,7 +21,7 @@
 PREFIX ?= /usr
 DESTDIR ?=
 INCLUDEDIR = $(PREFIX)/include
-PKGCONFIGDIR = $(PREFIX)/lib/pkgconfig
+PKGCONFIGDIR = $(PREFIX)/share/pkgconfig
 
 INSTALL = install -D
 INSTALL_DATA = $(INSTALL) -m 644

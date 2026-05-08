@@ -13,7 +13,8 @@ tests/test_compile
 
 # Debian build files
 debian/.debhelper/
-debian/files/
+debian/debhelper-*
+debian/files
 debian/libunconst-dev/
 debian/po/
 *.debhelper.log
